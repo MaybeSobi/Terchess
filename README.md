@@ -117,7 +117,7 @@ See **[Installation guide](docs/INSTALL.md)** for complete platform-specific ins
 
 ## Special moves
 
-- **En passant:** When an opposing pawn advances two squares and lands beside your pawn, you can capture it immediately by moving diagonally to the square it passed over. For example, enter `e5d6`; the destination square is empty, and the opposing pawn is removed. No `x` is used for en passant.
+- **En passant:** If your pawn is on `e5` and the opponent's pawn has just moved from `d7` to `d5`, the pawns are now beside each other. Capture en passant by entering `e5d6` — your pawn moves to the square the opposing pawn passed over (`d6`), and the pawn on `d5` is removed. No `x` is used for en passant.
 - **Kingside castling (short):** Enter `O-O`.
 - **Queenside castling (long):** Enter `O-O-O`.
 

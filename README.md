@@ -113,40 +113,34 @@ See **[Installation guide](docs/INSTALL.md)** for complete platform-specific ins
 4. Choose **Play vs Stockfish**, **Hotseat**, or **Game History**.
 5. Switch between Board View and Blindfold mode from the main menu.
 
-## Move input
+## Playing and entering moves
 
-Terchess uses **UCI coordinate notation**. Enter the starting square followed by the destination square:
+Terchess accepts moves in **UCI coordinate notation**. A move is written using the square a piece leaves, followed by the square it moves to. The input describes the move's coordinates; Terchess checks the current position and applies the chess rules. You do not need to add capture, check, or checkmate symbols.
 
-```text
-e2e4    g1f3    e1g1    e5d6
-```
+### The basics
 
-### Move notation quick reference
+- **Ordinary moves:** Enter the piece's starting square and its destination square. The same format is used for every piece.
+- **Captures:** A capture is entered in exactly the same way as an ordinary move. There is no `x` or other capture marker; whether a piece is captured is determined by the board position.
+- **Legal moves:** The move must be valid for the piece and the current position. Moves that violate the rules of chess are not accepted.
 
-| What you want to play | UCI input |
-|---|---|
-| Move a piece | `e2e4` |
-| Kingside castling | `e1g1` |
-| Queenside castling | `e1c1` |
-| Capture a piece | Enter the capturing piece's start and destination squares (e.g. `d1d5`) |
-| En passant | Enter the pawn's start square and the empty destination square (e.g. `e5d6`) |
-| Promote a pawn to a queen | Add the promotion letter: `e7e8q` |
-| Promote to a rook, bishop, or knight | Use `r`, `b`, or `n` (e.g. `e7e8n`) |
-| Give check or checkmate | No extra symbol; the position determines it |
+### Special moves
 
-**A few notation tips:**
-- UCI moves contain the source square followed by the destination square.
-- Captures do not need a special marker such as `x`; the game position determines whether a move captures.
-- For en passant, the capturing pawn moves to the empty square the opposing pawn passed over. The opposing pawn is removed from its adjacent square.
-- Castling is entered as a king move: `e1g1` or `e1c1` for White, and `e8g8` or `e8c8` for Black.
-- For promotion, append the lowercase piece letter: `q`, `r`, `b`, or `n`.
+- **Castling:** Enter the king's move from its starting square to the square it occupies after castling. The destination distinguishes kingside castling from queenside castling. Castling is still subject to the usual chess restrictions, including the king not being in check and not passing through an attacked square.
+- **En passant:** This is a special pawn capture available immediately after an opposing pawn advances two squares from its starting position and lands beside your pawn. Move your pawn diagonally to the square the opposing pawn crossed, even though that square is empty. The opposing pawn is removed from the board.
+- **Pawn promotion:** When a pawn reaches the last rank, specify which piece it promotes to by appending one lowercase letter to the move: `q` for queen, `r` for rook, `b` for bishop, or `n` for knight. Promotion is required; the chosen piece is part of the move input.
 
-Useful in-game commands:
+### Check and checkmate
+
+Check and checkmate are **board states, not move suffixes**. Do not append symbols such as `+` or `#` to a move. Terchess determines whether the king is in check and whether the position is checkmate after the move is made.
+
+### In-game commands
+
+These commands are entered instead of a chess move:
 
 | Command | Action |
 |---|---|
 | `help` | Show move-entry help |
-| `moves` | Print move history |
+| `moves` | Display the move history |
 | `resign` | Resign the current game |
 | `menu` | Return to the main menu |
 

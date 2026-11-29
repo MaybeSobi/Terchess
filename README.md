@@ -115,30 +115,31 @@ See **[Installation guide](docs/INSTALL.md)** for complete platform-specific ins
 
 ## Move input
 
-Enter moves in **standard algebraic notation (SAN)** or **coordinate notation (UCI)**:
+Terchess uses **UCI coordinate notation**. Enter the starting square followed by the destination square:
 
 ```text
-SAN:  e4      Nf3      Qxd5      O-O
-UCI:  e2e4    g1f3     d8d5      e1g1
+e2e4    g1f3    e1g1    e5d6
 ```
 
 ### Move notation quick reference
 
-| What you want to play | SAN | UCI |
-|---|---|---|
-| Kingside castling | `O-O` | `e1g1` |
-| Queenside castling | `O-O-O` | `e1c1` |
-| Capture a piece | `Qxd5` | `d1d5` |
-| En passant | `exd6` | `e5d6` |
-| Promote a pawn to a queen | `e8=Q` | `e7e8q` |
-| Give check | Add `+` (e.g. `Bb5+`) | No suffix |
-| Give checkmate | Add `#` (e.g. `Qh7#`) | No suffix |
+| What you want to play | UCI input |
+|---|---|
+| Move a piece | `e2e4` |
+| Kingside castling | `e1g1` |
+| Queenside castling | `e1c1` |
+| Capture a piece | Enter the capturing piece's start and destination squares (e.g. `d1d5`) |
+| En passant | Enter the pawn's start square and the empty destination square (e.g. `e5d6`) |
+| Promote a pawn to a queen | Add the promotion letter: `e7e8q` |
+| Promote to a rook, bishop, or knight | Use `r`, `b`, or `n` (e.g. `e7e8n`) |
+| Give check or checkmate | No extra symbol; the position determines it |
 
 **A few notation tips:**
-- Piece letters in SAN: `K` = king, `Q` = queen, `R` = rook, `B` = bishop, `N` = knight. Pawn moves have no letter.
-- In SAN, `x` means a capture. For en passant, the capturing pawn moves to the empty square the opposing pawn passed over; the opposing pawn is removed from the adjacent square. The optional `e.p.` annotation is usually not needed.
-- In UCI, enter the starting square followed by the destination square. For promotion, add the promoted piece letter in lowercase (`q`, `r`, `b`, or `n`).
-- Castling uses the letter `O` (not zero) in SAN.
+- UCI moves contain the source square followed by the destination square.
+- Captures do not need a special marker such as `x`; the game position determines whether a move captures.
+- For en passant, the capturing pawn moves to the empty square the opposing pawn passed over. The opposing pawn is removed from its adjacent square.
+- Castling is entered as a king move: `e1g1` or `e1c1` for White, and `e8g8` or `e8c8` for Black.
+- For promotion, append the lowercase piece letter: `q`, `r`, `b`, or `n`.
 
 Useful in-game commands:
 

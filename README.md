@@ -87,7 +87,9 @@ terchess --choose-engine
 
 Use `terchess --choose-engine` to reopen the Stockfish selector after you have remembered a preferred engine.
 
-> **Engine:** One-command installers discover existing Stockfish binaries first, verify their UCI version and Skill Level range, and offer an update or side-by-side installation when needed. New downloads are verified against the official SHA-256 digest. Manual ZIP installs still require a separate Stockfish download.\n>\n> **Security:** These commands download and execute an installer from this repository. You can inspect the scripts in the repository before running them. Use the dedicated Termux installer on Android; do not use the standard Linux installer inside Termux.
+> **Engine:** One-command installers discover existing Stockfish binaries first, verify their UCI version and Skill Level range, and offer an update or side-by-side installation when needed. New downloads are verified against the official SHA-256 digest. Manual ZIP installs still require a separate Stockfish download.
+>
+> **Security:** These commands download and execute an installer from this repository. You can inspect the scripts in the repository before running them. Use the dedicated Termux installer on Android; do not use the standard Linux installer inside Termux.
 
 ### Manual installation
 
@@ -113,27 +115,15 @@ See **[Installation guide](docs/INSTALL.md)** for complete platform-specific ins
 4. Choose **Play vs Stockfish**, **Hotseat**, or **Game History**.
 5. Switch between Board View and Blindfold mode from the main menu.
 
-## Playing and entering moves
+## Special moves
 
-Terchess accepts moves in **UCI coordinate notation**. A move is written using the square a piece leaves, followed by the square it moves to. The input describes the move's coordinates; Terchess checks the current position and applies the chess rules. You do not need to add capture, check, or checkmate symbols.
+- **En passant:** When an opposing pawn advances two squares and lands beside your pawn, you can capture it immediately by moving diagonally to the square it passed over. For example, enter `e5d6`; the destination square is empty, and the opposing pawn is removed. No `x` is used for en passant.
+- **Kingside castling (short):** Enter `O-O`.
+- **Queenside castling (long):** Enter `O-O-O`.
 
-### The basics
+Castling is only legal when the king and the relevant rook have not moved, the squares between them are empty, and the king is not in check or moving through an attacked square.
 
-- **Ordinary moves:** Enter the piece's starting square and its destination square. The same format is used for every piece.
-- **Captures:** A capture is entered in exactly the same way as an ordinary move. There is no `x` or other capture marker; whether a piece is captured is determined by the board position.
-- **Legal moves:** The move must be valid for the piece and the current position. Moves that violate the rules of chess are not accepted.
-
-### Special moves
-
-- **Castling:** Enter the king's move from its starting square to the square it occupies after castling. The destination distinguishes kingside castling from queenside castling. Castling is still subject to the usual chess restrictions, including the king not being in check and not passing through an attacked square.
-- **En passant:** This is a special pawn capture available immediately after an opposing pawn advances two squares from its starting position and lands beside your pawn. Move your pawn diagonally to the square the opposing pawn crossed, even though that square is empty. The opposing pawn is removed from the board.
-- **Pawn promotion:** When a pawn reaches the last rank, specify which piece it promotes to by appending one lowercase letter to the move: `q` for queen, `r` for rook, `b` for bishop, or `n` for knight. Promotion is required; the chosen piece is part of the move input.
-
-### Check and checkmate
-
-Check and checkmate are **board states, not move suffixes**. Do not append symbols such as `+` or `#` to a move. Terchess determines whether the king is in check and whether the position is checkmate after the move is made.
-
-### In-game commands
+## In-game commands
 
 These commands are entered instead of a chess move:
 
